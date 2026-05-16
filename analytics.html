@@ -1,0 +1,1123 @@
+
+<!-- ===================================================== -->
+<!-- ASPM ANALYTICS PAGE -->
+<!-- Executive Cyber Intelligence Analytics -->
+<!-- ===================================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>ASPM Analytics</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- ICONS -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CHART -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      background:#040816;
+      color:white;
+      font-family:'Inter',sans-serif;
+      overflow-x:hidden;
+    }
+
+    ::-webkit-scrollbar{
+      width:8px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:#1b2d55;
+      border-radius:20px;
+    }
+
+    /* ====================================== */
+    /* BACKGROUND */
+    /* ====================================== */
+
+    .bg-grid{
+      position:fixed;
+      inset:0;
+      background-image:
+      linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+
+      background-size:60px 60px;
+      z-index:-2;
+    }
+
+    .orb{
+      position:fixed;
+      border-radius:50%;
+      filter:blur(120px);
+      z-index:-1;
+      opacity:.45;
+    }
+
+    .orb1{
+      width:500px;
+      height:500px;
+      background:#00d4ff;
+      top:-100px;
+      left:-100px;
+      animation:float 12s infinite ease-in-out;
+    }
+
+    .orb2{
+      width:650px;
+      height:650px;
+      background:#7c3aed;
+      bottom:-300px;
+      right:-150px;
+      animation:float 15s infinite ease-in-out;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0px);}
+      50%{transform:translateY(40px);}
+      100%{transform:translateY(0px);}
+    }
+
+    /* ====================================== */
+    /* NAVBAR */
+    /* ====================================== */
+
+    nav{
+      width:100%;
+      padding:24px 60px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      z-index:999;
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+      background:rgba(4,8,22,.45);
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:900;
+      letter-spacing:-2px;
+    }
+
+    .logo span{
+      color:#00d4ff;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:40px;
+      align-items:center;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:#c8d2ff;
+      font-size:15px;
+      transition:.3s;
+    }
+
+    .nav-links a:hover{
+      color:white;
+    }
+
+    .nav-btn{
+      background:linear-gradient(135deg,#00d4ff,#7c3aed);
+      border:none;
+      color:white;
+      padding:14px 28px;
+      border-radius:18px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.4s;
+      box-shadow:0 0 40px rgba(0,212,255,.25);
+    }
+
+    .nav-btn:hover{
+      transform:translateY(-2px);
+    }
+
+    /* ====================================== */
+    /* GLASS */
+    /* ====================================== */
+
+    .glass{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(18px);
+    }
+
+    /* ====================================== */
+    /* HERO */
+    /* ====================================== */
+
+    .hero{
+      padding:180px 60px 100px;
+    }
+
+    .hero-wrapper{
+      max-width:1500px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .hero-left h1{
+      font-size:84px;
+      line-height:1;
+      letter-spacing:-5px;
+      font-weight:900;
+      margin-bottom:30px;
+      max-width:850px;
+    }
+
+    .hero-left h1 span{
+      background:linear-gradient(90deg,#00d4ff,#8b5cf6);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero-left p{
+      color:#95a6d3;
+      font-size:20px;
+      line-height:1.9;
+      max-width:760px;
+    }
+
+    .hero-actions{
+      margin-top:45px;
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn-primary{
+      padding:18px 32px;
+      border:none;
+      border-radius:20px;
+      background:linear-gradient(135deg,#00d4ff,#7c3aed);
+      color:white;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.4s;
+      box-shadow:0 0 50px rgba(0,212,255,.18);
+    }
+
+    .btn-secondary{
+      padding:18px 32px;
+      border-radius:20px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.03);
+      color:white;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    /* ====================================== */
+    /* COMMAND CENTER */
+    /* ====================================== */
+
+    .analytics-overview{
+      padding:30px;
+      border-radius:34px;
+      position:relative;
+      overflow:hidden;
+      box-shadow:
+      0 0 60px rgba(0,212,255,.08),
+      0 0 120px rgba(124,58,237,.05);
+    }
+
+    .analytics-overview::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(
+      135deg,
+      rgba(255,255,255,.05),
+      transparent
+      );
+      pointer-events:none;
+    }
+
+    .overview-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:25px;
+    }
+
+    .live-status{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#8effc4;
+      font-size:14px;
+    }
+
+    .pulse{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:#22c55e;
+      box-shadow:0 0 18px #22c55e;
+    }
+
+    .score{
+      font-size:120px;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:-6px;
+      background:linear-gradient(135deg,#00d4ff,#8b5cf6);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .score-label{
+      color:#91a3d2;
+      margin-top:12px;
+      font-size:18px;
+    }
+
+    .mini-grid{
+      margin-top:40px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    .mini-card{
+      padding:22px;
+      border-radius:24px;
+    }
+
+    .mini-card h3{
+      margin-top:12px;
+      font-size:38px;
+      font-weight:900;
+    }
+
+    .mini-card p{
+      color:#8ea1d3;
+      margin-top:8px;
+    }
+
+    /* ====================================== */
+    /* SECTION */
+    /* ====================================== */
+
+    section{
+      padding:0 60px 120px;
+    }
+
+    .section-title{
+      font-size:60px;
+      font-weight:900;
+      letter-spacing:-4px;
+      margin-bottom:20px;
+    }
+
+    .section-title span{
+      background:linear-gradient(90deg,#00d4ff,#8b5cf6);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .section-subtitle{
+      color:#93a5d2;
+      max-width:850px;
+      line-height:1.9;
+      font-size:18px;
+    }
+
+    /* ====================================== */
+    /* ANALYTICS GRID */
+    /* ====================================== */
+
+    .analytics-grid{
+      margin-top:70px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:28px;
+    }
+
+    .chart-card{
+      padding:30px;
+      border-radius:32px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .chart-card h3{
+      font-size:28px;
+      margin-bottom:10px;
+    }
+
+    .chart-card p{
+      color:#8fa3d7;
+      line-height:1.7;
+      margin-bottom:24px;
+    }
+
+    /* ====================================== */
+    /* METRICS */
+    /* ====================================== */
+
+    .metrics-section{
+      margin-top:70px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:22px;
+    }
+
+    .metric-card{
+      padding:30px;
+      border-radius:28px;
+      transition:.4s;
+    }
+
+    .metric-card:hover{
+      transform:translateY(-8px);
+      border-color:rgba(0,212,255,.2);
+    }
+
+    .metric-card h2{
+      font-size:54px;
+      margin-top:18px;
+      margin-bottom:12px;
+    }
+
+    .metric-card p{
+      color:#8ea2d2;
+      line-height:1.7;
+    }
+
+    /* ====================================== */
+    /* CTA */
+    /* ====================================== */
+
+    .cta-box{
+      margin-top:90px;
+      padding:70px;
+      border-radius:40px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .cta-box::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:
+      radial-gradient(circle at top left,
+      rgba(0,212,255,.15),
+      transparent 35%);
+      pointer-events:none;
+    }
+
+    .cta-content{
+      position:relative;
+      z-index:2;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+
+    .cta-content h2{
+      font-size:58px;
+      line-height:1;
+      letter-spacing:-4px;
+      max-width:700px;
+    }
+
+    .cta-btn{
+      padding:20px 34px;
+      border:none;
+      border-radius:22px;
+      background:linear-gradient(135deg,#00d4ff,#7c3aed);
+      color:white;
+      font-size:16px;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow:0 0 40px rgba(0,212,255,.18);
+    }
+
+    /* ====================================== */
+    /* FOOTER */
+    /* ====================================== */
+
+    footer{
+      padding:60px;
+      border-top:1px solid rgba(255,255,255,.06);
+      text-align:center;
+      color:#8ea1d3;
+    }
+
+    /* ====================================== */
+    /* RESPONSIVE */
+    /* ====================================== */
+
+    @media(max-width:1200px){
+
+      .hero-wrapper{
+        grid-template-columns:1fr;
+      }
+
+      .analytics-grid{
+        grid-template-columns:1fr;
+      }
+
+      .metrics-section{
+        grid-template-columns:1fr 1fr;
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      nav{
+        padding:20px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .hero{
+        padding:150px 20px 80px;
+      }
+
+      section{
+        padding:0 20px 90px;
+      }
+
+      .hero-left h1{
+        font-size:56px;
+      }
+
+      .section-title{
+        font-size:42px;
+      }
+
+      .score{
+        font-size:80px;
+      }
+
+      .metrics-section{
+        grid-template-columns:1fr;
+      }
+
+      .cta-box{
+        padding:40px 30px;
+      }
+
+      .cta-content h2{
+        font-size:42px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="bg-grid"></div>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<!-- ====================================== -->
+<!-- NAVBAR -->
+<!-- ====================================== -->
+
+<nav>
+
+  <div class="logo">
+    ASPM<span>.</span>
+  </div>
+
+  <div class="nav-links">
+    <a href="index.html">Platform</a>
+    <a href="security.html">Security</a>
+    <a href="analytics.html">Analytics</a>
+    <a href="enterprise.html">Enterprise</a>
+    <a href="pricing.html">Pricing</a>
+  </div>
+
+  <button class="nav-btn">
+    Start Monitoring
+  </button>
+
+</nav>
+
+<!-- ====================================== -->
+<!-- HERO -->
+<!-- ====================================== -->
+
+<section class="hero">
+
+  <div class="hero-wrapper">
+
+    <div class="hero-left">
+
+      <h1>
+        Executive
+        <span>
+          cyber analytics
+        </span>
+        platform
+      </h1>
+
+      <p>
+        Transform raw attack surface telemetry into strategic
+        intelligence engineered for CISOs, executive boards
+        and enterprise decision-makers.
+      </p>
+
+      <div class="hero-actions">
+
+        <button class="btn-primary">
+          Launch Analytics
+        </button>
+
+        <button class="btn-secondary">
+          Watch Demo
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- OVERVIEW -->
+
+    <div class="analytics-overview glass">
+
+      <div class="overview-top">
+
+        <div>
+          <p style="color:#8ea1d3;">
+            GLOBAL CYBER INDEX
+          </p>
+        </div>
+
+        <div class="live-status">
+          <div class="pulse"></div>
+          Live telemetry
+        </div>
+
+      </div>
+
+      <div class="score">
+        94
+      </div>
+
+      <div class="score-label">
+        Enterprise posture stabilized
+      </div>
+
+      <div class="mini-grid">
+
+        <div class="mini-card glass">
+
+          <i data-lucide="shield-check"></i>
+
+          <h3>
+            98%
+          </h3>
+
+          <p>
+            Asset coverage
+          </p>
+
+        </div>
+
+        <div class="mini-card glass">
+
+          <i data-lucide="activity"></i>
+
+          <h3>
+            -61%
+          </h3>
+
+          <p>
+            Risk exposure
+          </p>
+
+        </div>
+
+        <div class="mini-card glass">
+
+          <i data-lucide="brain-circuit"></i>
+
+          <h3>
+            AI
+          </h3>
+
+          <p>
+            Threat intelligence
+          </p>
+
+        </div>
+
+        <div class="mini-card glass">
+
+          <i data-lucide="server"></i>
+
+          <h3>
+            2.4k
+          </h3>
+
+          <p>
+            Monitored assets
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- ANALYTICS -->
+<!-- ====================================== -->
+
+<section>
+
+  <h2 class="section-title">
+    Strategic
+    <span>
+      visualization
+    </span>
+  </h2>
+
+  <p class="section-subtitle">
+    Enterprise-grade dashboards delivering operational visibility,
+    attack surface evolution and autonomous risk prioritization.
+  </p>
+
+  <div class="analytics-grid">
+
+    <div class="chart-card glass">
+
+      <h3>
+        Exposure Evolution
+      </h3>
+
+      <p>
+        Risk reduction trajectory across enterprise infrastructure.
+      </p>
+
+      <canvas id="exposureChart"></canvas>
+
+    </div>
+
+    <div class="chart-card glass">
+
+      <h3>
+        Vulnerability Distribution
+      </h3>
+
+      <p>
+        Severity prioritization across active security findings.
+      </p>
+
+      <canvas id="vulnerabilityChart"></canvas>
+
+    </div>
+
+    <div class="chart-card glass">
+
+      <h3>
+        Threat Intelligence Activity
+      </h3>
+
+      <p>
+        Real-time threat telemetry collected from monitored systems.
+      </p>
+
+      <canvas id="threatChart"></canvas>
+
+    </div>
+
+    <div class="chart-card glass">
+
+      <h3>
+        Infrastructure Coverage
+      </h3>
+
+      <p>
+        Visibility mapping across hybrid enterprise environments.
+      </p>
+
+      <canvas id="coverageChart"></canvas>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- METRICS -->
+  <!-- ====================================== -->
+
+  <div class="metrics-section">
+
+    <div class="metric-card glass">
+
+      <i data-lucide="shield-alert"></i>
+
+      <h2>
+        14
+      </h2>
+
+      <p>
+        Critical findings currently under autonomous prioritization.
+      </p>
+
+    </div>
+
+    <div class="metric-card glass">
+
+      <i data-lucide="database"></i>
+
+      <h2>
+        24/7
+      </h2>
+
+      <p>
+        Continuous infrastructure visibility and telemetry ingestion.
+      </p>
+
+    </div>
+
+    <div class="metric-card glass">
+
+      <i data-lucide="cloud"></i>
+
+      <h2>
+        96%
+      </h2>
+
+      <p>
+        Cloud exposure coverage across multi-environment operations.
+      </p>
+
+    </div>
+
+    <div class="metric-card glass">
+
+      <i data-lucide="cpu"></i>
+
+      <h2>
+        AI
+      </h2>
+
+      <p>
+        Autonomous executive-grade remediation intelligence engine.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- CTA -->
+  <!-- ====================================== -->
+
+  <div class="cta-box glass">
+
+    <div class="cta-content">
+
+      <div>
+
+        <h2>
+          Centralize cyber intelligence into a single executive layer
+        </h2>
+
+      </div>
+
+      <button class="cta-btn">
+        Schedule Executive Demo
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- FOOTER -->
+<!-- ====================================== -->
+
+<footer>
+
+  ASPM Enterprise Platform © 2026
+
+</footer>
+
+<script>
+
+  lucide.createIcons();
+
+  // =====================================
+  // EXPOSURE CHART
+  // =====================================
+
+  new Chart(document.getElementById('exposureChart'), {
+
+    type:'line',
+
+    data:{
+      labels:['Jan','Feb','Mar','Apr','May','Jun'],
+
+      datasets:[{
+
+        label:'Risk Exposure',
+
+        data:[91,82,71,58,43,31],
+
+        borderColor:'#00d4ff',
+
+        backgroundColor:'rgba(0,212,255,.15)',
+
+        fill:true,
+
+        tension:.4
+
+      }]
+    },
+
+    options:{
+
+      responsive:true,
+
+      plugins:{
+        legend:{
+          labels:{
+            color:'white'
+          }
+        }
+      },
+
+      scales:{
+
+        x:{
+          ticks:{color:'#9db0df'},
+          grid:{color:'rgba(255,255,255,.05)'}
+        },
+
+        y:{
+          ticks:{color:'#9db0df'},
+          grid:{color:'rgba(255,255,255,.05)'}
+        }
+
+      }
+
+    }
+
+  });
+
+  // =====================================
+  // VULNERABILITY CHART
+  // =====================================
+
+  new Chart(document.getElementById('vulnerabilityChart'), {
+
+    type:'doughnut',
+
+    data:{
+
+      labels:[
+        'Critical',
+        'High',
+        'Medium',
+        'Low'
+      ],
+
+      datasets:[{
+
+        data:[8,16,27,42],
+
+        backgroundColor:[
+          '#ef4444',
+          '#f97316',
+          '#eab308',
+          '#22c55e'
+        ],
+
+        borderWidth:0
+
+      }]
+    },
+
+    options:{
+
+      plugins:{
+        legend:{
+          labels:{
+            color:'white'
+          }
+        }
+      }
+
+    }
+
+  });
+
+  // =====================================
+  // THREAT CHART
+  // =====================================
+
+  new Chart(document.getElementById('threatChart'), {
+
+    type:'bar',
+
+    data:{
+
+      labels:[
+        'Mon',
+        'Tue',
+        'Wed',
+        'Thu',
+        'Fri',
+        'Sat',
+        'Sun'
+      ],
+
+      datasets:[{
+
+        label:'Threat Events',
+
+        data:[44,61,39,80,57,42,28],
+
+        backgroundColor:'rgba(0,212,255,.7)',
+
+        borderRadius:10
+
+      }]
+    },
+
+    options:{
+
+      responsive:true,
+
+      plugins:{
+        legend:{
+          labels:{
+            color:'white'
+          }
+        }
+      },
+
+      scales:{
+
+        x:{
+          ticks:{color:'#9db0df'},
+          grid:{color:'rgba(255,255,255,.05)'}
+        },
+
+        y:{
+          ticks:{color:'#9db0df'},
+          grid:{color:'rgba(255,255,255,.05)'}
+        }
+
+      }
+
+    }
+
+  });
+
+  // =====================================
+  // COVERAGE CHART
+  // =====================================
+
+  new Chart(document.getElementById('coverageChart'), {
+
+    type:'polarArea',
+
+    data:{
+
+      labels:[
+        'Cloud',
+        'Endpoints',
+        'APIs',
+        'Containers',
+        'Third-party'
+      ],
+
+      datasets:[{
+
+        data:[92,81,74,63,58],
+
+        backgroundColor:[
+          'rgba(0,212,255,.7)',
+          'rgba(124,58,237,.7)',
+          'rgba(34,197,94,.7)',
+          'rgba(249,115,22,.7)',
+          'rgba(234,179,8,.7)'
+        ],
+
+        borderWidth:0
+
+      }]
+    },
+
+    options:{
+
+      plugins:{
+        legend:{
+          labels:{
+            color:'white'
+          }
+        }
+      },
+
+      scales:{
+        r:{
+          grid:{
+            color:'rgba(255,255,255,.05)'
+          },
+          ticks:{
+            color:'#9db0df',
+            backdropColor:'transparent'
+          }
+        }
+      }
+
+    }
+
+  });
+
+</script>
+
+</body>
+</html>

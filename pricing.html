@@ -1,0 +1,1014 @@
+<!-- ===================================================== -->
+<!-- ASPM ENTERPRISE - PRICING PAGE -->
+<!-- Premium Cybersecurity SaaS Pricing -->
+<!-- ===================================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>ASPM Enterprise | Pricing</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- ICONS -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      background:#040816;
+      color:white;
+      font-family:'Inter',sans-serif;
+      overflow-x:hidden;
+    }
+
+    ::-webkit-scrollbar{
+      width:8px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:#1b2d55;
+      border-radius:20px;
+    }
+
+    /* ====================================== */
+    /* BACKGROUND */
+    /* ====================================== */
+
+    .bg-grid{
+      position:fixed;
+      inset:0;
+      background-image:
+      linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+
+      background-size:60px 60px;
+      z-index:-2;
+    }
+
+    .orb{
+      position:fixed;
+      border-radius:50%;
+      filter:blur(120px);
+      z-index:-1;
+      opacity:.45;
+    }
+
+    .orb1{
+      width:500px;
+      height:500px;
+      background:#00d4ff;
+      top:-120px;
+      left:-120px;
+      animation:float 12s infinite ease-in-out;
+    }
+
+    .orb2{
+      width:600px;
+      height:600px;
+      background:#7c3aed;
+      bottom:-250px;
+      right:-120px;
+      animation:float 15s infinite ease-in-out;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0px);}
+      50%{transform:translateY(40px);}
+      100%{transform:translateY(0px);}
+    }
+
+    /* ====================================== */
+    /* NAVBAR */
+    /* ====================================== */
+
+    nav{
+      width:100%;
+      padding:24px 60px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      z-index:999;
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+      background:rgba(4,8,22,.45);
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:900;
+      letter-spacing:-2px;
+    }
+
+    .logo span{
+      color:#00d4ff;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:40px;
+      align-items:center;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:#c8d2ff;
+      font-size:15px;
+      transition:.3s;
+    }
+
+    .nav-links a:hover{
+      color:white;
+    }
+
+    .nav-btn{
+      background:linear-gradient(135deg,#00d4ff,#7c3aed);
+      border:none;
+      color:white;
+      padding:14px 28px;
+      border-radius:18px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.4s;
+      box-shadow:0 0 40px rgba(0,212,255,.25);
+    }
+
+    .nav-btn:hover{
+      transform:translateY(-2px);
+    }
+
+    /* ====================================== */
+    /* GLASS */
+    /* ====================================== */
+
+    .glass{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(18px);
+    }
+
+    /* ====================================== */
+    /* HERO */
+    /* ====================================== */
+
+    .hero{
+      padding:180px 60px 100px;
+      text-align:center;
+      position:relative;
+    }
+
+    .hero-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 18px;
+      border-radius:999px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      color:#9fb0dc;
+      margin-bottom:30px;
+      font-size:14px;
+    }
+
+    .hero h1{
+      font-size:82px;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:-5px;
+      max-width:1000px;
+      margin:auto;
+    }
+
+    .hero h1 span{
+      background:linear-gradient(90deg,#00d4ff,#8b5cf6);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      max-width:820px;
+      margin:35px auto 0;
+      color:#93a4d3;
+      line-height:1.9;
+      font-size:20px;
+    }
+
+    /* ====================================== */
+    /* TOGGLE */
+    /* ====================================== */
+
+    .billing-toggle{
+      margin-top:50px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .toggle-wrapper{
+      padding:8px;
+      border-radius:18px;
+      display:flex;
+      gap:10px;
+    }
+
+    .toggle-btn{
+      padding:14px 22px;
+      border:none;
+      border-radius:14px;
+      background:transparent;
+      color:#a9b7df;
+      cursor:pointer;
+      font-weight:700;
+      transition:.3s;
+    }
+
+    .toggle-btn.active{
+      background:linear-gradient(135deg,#00d4ff,#7c3aed);
+      color:white;
+      box-shadow:0 0 30px rgba(0,212,255,.18);
+    }
+
+    /* ====================================== */
+    /* PRICING */
+    /* ====================================== */
+
+    .pricing-section{
+      padding:40px 60px 120px;
+    }
+
+    .pricing-grid{
+      max-width:1500px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+      gap:30px;
+      align-items:stretch;
+    }
+
+    .pricing-card{
+      position:relative;
+      border-radius:34px;
+      padding:38px;
+      overflow:hidden;
+      transition:.45s;
+    }
+
+    .pricing-card:hover{
+      transform:translateY(-10px);
+      border-color:rgba(0,212,255,.25);
+    }
+
+    .pricing-card::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(
+      135deg,
+      rgba(255,255,255,.05),
+      transparent
+      );
+      pointer-events:none;
+    }
+
+    .pricing-top{
+      margin-bottom:30px;
+    }
+
+    .plan{
+      color:#dbe7ff;
+      font-size:18px;
+      font-weight:700;
+    }
+
+    .plan-desc{
+      color:#8fa3d7;
+      margin-top:14px;
+      line-height:1.7;
+    }
+
+    .price{
+      margin-top:34px;
+      display:flex;
+      align-items:flex-end;
+      gap:10px;
+    }
+
+    .price h2{
+      font-size:74px;
+      line-height:1;
+      letter-spacing:-4px;
+    }
+
+    .price span{
+      color:#8fa3d7;
+      margin-bottom:12px;
+    }
+
+    .pricing-divider{
+      width:100%;
+      height:1px;
+      background:rgba(255,255,255,.08);
+      margin:30px 0;
+    }
+
+    .features{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .feature{
+      display:flex;
+      align-items:flex-start;
+      gap:14px;
+      color:#c8d4f4;
+      line-height:1.7;
+    }
+
+    .feature i{
+      color:#00d4ff;
+      width:18px;
+      height:18px;
+      margin-top:4px;
+      flex-shrink:0;
+    }
+
+    .pricing-action{
+      margin-top:40px;
+    }
+
+    .pricing-btn{
+      width:100%;
+      padding:18px;
+      border-radius:20px;
+      border:none;
+      font-size:16px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.4s;
+      color:white;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .pricing-btn:hover{
+      transform:translateY(-2px);
+    }
+
+    .featured{
+      border:1px solid rgba(0,212,255,.25);
+      transform:scale(1.03);
+      box-shadow:
+      0 0 60px rgba(0,212,255,.12),
+      0 0 120px rgba(124,58,237,.06);
+    }
+
+    .featured .pricing-btn{
+      background:linear-gradient(135deg,#00d4ff,#7c3aed);
+      box-shadow:0 0 40px rgba(0,212,255,.18);
+      border:none;
+    }
+
+    .featured-badge{
+      position:absolute;
+      top:22px;
+      right:22px;
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(0,212,255,.12);
+      border:1px solid rgba(0,212,255,.18);
+      color:#9cecff;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.5px;
+    }
+
+    /* ====================================== */
+    /* ENTERPRISE */
+    /* ====================================== */
+
+    .enterprise-section{
+      padding:0 60px 120px;
+    }
+
+    .enterprise-box{
+      max-width:1500px;
+      margin:auto;
+      border-radius:40px;
+      padding:60px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .enterprise-box::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:
+      radial-gradient(circle at top left,
+      rgba(0,212,255,.14),
+      transparent 35%);
+      pointer-events:none;
+    }
+
+    .enterprise-content{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:40px;
+      align-items:center;
+      position:relative;
+      z-index:2;
+    }
+
+    .enterprise-content h2{
+      font-size:58px;
+      letter-spacing:-3px;
+      line-height:1;
+      margin-bottom:20px;
+    }
+
+    .enterprise-content p{
+      color:#97a8d6;
+      max-width:800px;
+      line-height:1.9;
+      font-size:18px;
+    }
+
+    .enterprise-btn{
+      padding:20px 34px;
+      border:none;
+      border-radius:22px;
+      background:linear-gradient(135deg,#00d4ff,#7c3aed);
+      color:white;
+      font-size:16px;
+      font-weight:800;
+      cursor:pointer;
+      white-space:nowrap;
+      box-shadow:0 0 40px rgba(0,212,255,.18);
+    }
+
+    /* ====================================== */
+    /* FAQ */
+    /* ====================================== */
+
+    .faq{
+      padding:0 60px 120px;
+    }
+
+    .faq-wrapper{
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .faq-title{
+      font-size:54px;
+      font-weight:900;
+      letter-spacing:-3px;
+      margin-bottom:50px;
+      text-align:center;
+    }
+
+    .faq-grid{
+      display:grid;
+      gap:20px;
+    }
+
+    .faq-item{
+      padding:30px;
+      border-radius:28px;
+    }
+
+    .faq-item h3{
+      font-size:22px;
+      margin-bottom:14px;
+    }
+
+    .faq-item p{
+      color:#93a4d3;
+      line-height:1.8;
+    }
+
+    /* ====================================== */
+    /* FOOTER */
+    /* ====================================== */
+
+    footer{
+      padding:60px;
+      border-top:1px solid rgba(255,255,255,.06);
+      text-align:center;
+      color:#8ea1d3;
+    }
+
+    /* ====================================== */
+    /* RESPONSIVE */
+    /* ====================================== */
+
+    @media(max-width:1200px){
+
+      .enterprise-content{
+        grid-template-columns:1fr;
+      }
+
+      .featured{
+        transform:none;
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      nav{
+        padding:20px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .hero{
+        padding:150px 20px 80px;
+      }
+
+      .hero h1{
+        font-size:56px;
+      }
+
+      .pricing-section,
+      .enterprise-section,
+      .faq{
+        padding-left:20px;
+        padding-right:20px;
+      }
+
+      .enterprise-box{
+        padding:40px 30px;
+      }
+
+      .enterprise-content h2{
+        font-size:42px;
+      }
+
+      .faq-title{
+        font-size:42px;
+      }
+
+      .price h2{
+        font-size:56px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="bg-grid"></div>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<!-- ====================================== -->
+<!-- NAVBAR -->
+<!-- ====================================== -->
+
+<nav>
+
+  <div class="logo">
+    ASPM<span>.</span>
+  </div>
+
+  <div class="nav-links">
+    <a href="index.html">Platform</a>
+    <a href="security.html">Security</a>
+    <a href="analytics.html">Analytics</a>
+    <a href="enterprise.html">Enterprise</a>
+    <a href="pricing.html">Pricing</a>
+  </div>
+
+  <button class="nav-btn">
+    Start Monitoring
+  </button>
+
+</nav>
+
+<!-- ====================================== -->
+<!-- HERO -->
+<!-- ====================================== -->
+
+<section class="hero">
+
+  <div class="hero-badge glass">
+    <i data-lucide="sparkles"></i>
+    Enterprise-grade pricing architecture
+  </div>
+
+  <h1>
+    Pricing built for
+    <span>
+      cyber resilience
+    </span>
+  </h1>
+
+  <p>
+    Flexible security intelligence plans designed for startups,
+    enterprises and critical infrastructures operating at scale.
+  </p>
+
+  <div class="billing-toggle">
+
+    <div class="toggle-wrapper glass">
+
+      <button class="toggle-btn active" id="monthlyBtn">
+        Monthly Billing
+      </button>
+
+      <button class="toggle-btn" id="yearlyBtn">
+        Annual Billing
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- PRICING -->
+<!-- ====================================== -->
+
+<section class="pricing-section">
+
+  <div class="pricing-grid">
+
+    <!-- STARTER -->
+
+    <div class="pricing-card glass">
+
+      <div class="pricing-top">
+
+        <div class="plan">
+          Starter
+        </div>
+
+        <div class="plan-desc">
+          Security visibility for emerging organizations and modern startups.
+        </div>
+
+        <div class="price">
+          <h2 data-monthly="$99" data-yearly="$79">
+            $99
+          </h2>
+
+          <span>
+            /month
+          </span>
+        </div>
+
+      </div>
+
+      <div class="pricing-divider"></div>
+
+      <div class="features">
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          Continuous attack surface discovery
+        </div>
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          Up to 50 monitored assets
+        </div>
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          Exposure risk scoring
+        </div>
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          Weekly executive reports
+        </div>
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          Basic compliance visibility
+        </div>
+
+      </div>
+
+      <div class="pricing-action">
+
+        <button class="pricing-btn">
+          Start Monitoring
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- PROFESSIONAL -->
+
+    <div class="pricing-card glass featured">
+
+      <div class="featured-badge">
+        MOST POPULAR
+      </div>
+
+      <div class="pricing-top">
+
+        <div class="plan">
+          Professional
+        </div>
+
+        <div class="plan-desc">
+          Advanced cyber exposure management engineered for security teams.
+        </div>
+
+        <div class="price">
+          <h2 data-monthly="$399" data-yearly="$319">
+            $399
+          </h2>
+
+          <span>
+            /month
+          </span>
+        </div>
+
+      </div>
+
+      <div class="pricing-divider"></div>
+
+      <div class="features">
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          AI-powered remediation intelligence
+        </div>
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          Up to 500 monitored assets
+        </div>
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          Continuous vulnerability analytics
+        </div>
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          Real-time executive dashboards
+        </div>
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          LGPD, ISO 27001 and SOC2 monitoring
+        </div>
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          Priority support
+        </div>
+
+      </div>
+
+      <div class="pricing-action">
+
+        <button class="pricing-btn">
+          Launch Platform
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- ENTERPRISE -->
+
+    <div class="pricing-card glass">
+
+      <div class="pricing-top">
+
+        <div class="plan">
+          Enterprise
+        </div>
+
+        <div class="plan-desc">
+          Strategic cyber resilience platform for global organizations.
+        </div>
+
+        <div class="price">
+          <h2>
+            Custom
+          </h2>
+        </div>
+
+      </div>
+
+      <div class="pricing-divider"></div>
+
+      <div class="features">
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          Unlimited infrastructure visibility
+        </div>
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          Autonomous threat intelligence
+        </div>
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          Dedicated cyber advisory team
+        </div>
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          Advanced governance integrations
+        </div>
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          Executive board reporting
+        </div>
+
+        <div class="feature">
+          <i data-lucide="check"></i>
+          24/7 enterprise response support
+        </div>
+
+      </div>
+
+      <div class="pricing-action">
+
+        <button class="pricing-btn">
+          Contact Sales
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- ENTERPRISE CTA -->
+<!-- ====================================== -->
+
+<section class="enterprise-section">
+
+  <div class="enterprise-box glass">
+
+    <div class="enterprise-content">
+
+      <div>
+
+        <h2>
+          Designed for high-stakes environments
+        </h2>
+
+        <p>
+          ASPM Enterprise enables organizations to centralize cyber exposure,
+          automate governance and transform technical telemetry into strategic
+          executive intelligence.
+        </p>
+
+      </div>
+
+      <button class="enterprise-btn">
+        Schedule Executive Demo
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- FAQ -->
+<!-- ====================================== -->
+
+<section class="faq">
+
+  <div class="faq-wrapper">
+
+    <h2 class="faq-title">
+      Frequently asked questions
+    </h2>
+
+    <div class="faq-grid">
+
+      <div class="faq-item glass">
+
+        <h3>
+          How fast is onboarding?
+        </h3>
+
+        <p>
+          Most organizations complete platform onboarding and initial asset
+          discovery within a few hours depending on infrastructure complexity.
+        </p>
+
+      </div>
+
+      <div class="faq-item glass">
+
+        <h3>
+          Does ASPM support hybrid environments?
+        </h3>
+
+        <p>
+          Yes. The platform supports cloud-native, on-premise and hybrid
+          infrastructures with unified exposure analytics.
+        </p>
+
+      </div>
+
+      <div class="faq-item glass">
+
+        <h3>
+          Are compliance frameworks included?
+        </h3>
+
+        <p>
+          ASPM provides continuous visibility for major frameworks including
+          LGPD, ISO 27001, SOC2 and enterprise governance standards.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- FOOTER -->
+<!-- ====================================== -->
+
+<footer>
+
+  ASPM Enterprise Platform © 2026
+
+</footer>
+
+<script>
+
+  lucide.createIcons();
+
+  // =====================================
+  // BILLING TOGGLE
+  // =====================================
+
+  const monthlyBtn = document.getElementById('monthlyBtn');
+  const yearlyBtn = document.getElementById('yearlyBtn');
+
+  const prices = document.querySelectorAll('[data-monthly]');
+
+  monthlyBtn.addEventListener('click',()=>{
+
+    monthlyBtn.classList.add('active');
+    yearlyBtn.classList.remove('active');
+
+    prices.forEach(price=>{
+      price.innerText = price.dataset.monthly;
+    });
+
+  });
+
+  yearlyBtn.addEventListener('click',()=>{
+
+    yearlyBtn.classList.add('active');
+    monthlyBtn.classList.remove('active');
+
+    prices.forEach(price=>{
+      price.innerText = price.dataset.yearly;
+    });
+
+  });
+
+</script>
+
+</body>
+</html>
